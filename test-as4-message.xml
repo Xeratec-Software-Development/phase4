@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" 
+               xmlns:eb="http://docs.oasis-open.org/ebxml-msg/ebms/v3.0/ns/core/200704/">
+  <soap:Header>
+    <eb:Messaging soap:mustUnderstand="true">
+      <eb:UserMessage>
+        <eb:MessageInfo>
+          <eb:Timestamp>2025-11-14T00:00:00.000Z</eb:Timestamp>
+          <eb:MessageId>test-message-123@phase4.test</eb:MessageId>
+        </eb:MessageInfo>
+        <eb:PartyInfo>
+          <eb:From>
+            <eb:PartyId type="urn:oasis:names:tc:ebcore:partyid-type:unregistered">sender-party</eb:PartyId>
+            <eb:Role>http://docs.oasis-open.org/ebxml-msg/ebms/v3.0/ns/core/200704/initiator</eb:Role>
+          </eb:From>
+          <eb:To>
+            <eb:PartyId type="urn:oasis:names:tc:ebcore:partyid-type:unregistered">receiver-party</eb:PartyId>
+            <eb:Role>http://docs.oasis-open.org/ebxml-msg/ebms/v3.0/ns/core/200704/responder</eb:Role>
+          </eb:To>
+        </eb:PartyInfo>
+        <eb:CollaborationInfo>
+          <eb:Service>TestService</eb:Service>
+          <eb:Action>TestAction</eb:Action>
+          <eb:ConversationId>test-conversation-1</eb:ConversationId>
+        </eb:CollaborationInfo>
+        <eb:PayloadInfo>
+          <eb:PartInfo href="cid:payload@phase4.test">
+            <eb:PartProperties>
+              <eb:Property name="MimeType">text/plain</eb:Property>
+            </eb:PartProperties>
+          </eb:PartInfo>
+        </eb:PayloadInfo>
+      </eb:UserMessage>
+    </eb:Messaging>
+  </soap:Header>
+  <soap:Body/>
+</soap:Envelope>

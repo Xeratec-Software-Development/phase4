@@ -1,0 +1,69 @@
+Compiling SendToDomibusSimple.java...
+✓ Compilation successful
+
+Running sender...
+===============================================
+========================================
+Sending test message to Domibus Corner 3
+========================================
+URL:     https://corner3.ub-main.ubr-domibus.com/domibus/services/msh
+From:    UNIVERSITYBANK
+To:      domibus-testcorner3
+Service: http://docs.oasis-open.org/ebxml-msg/ebms/v3.0/ns/core/200704/service
+Action:  http://docs.oasis-open.org/ebxml-msg/ebms/v3.0/ns/core/200704/test
+========================================
+
+[main] INFO com.helger.phase4.mgr.MetaAS4Manager - MetaAS4Manager is initialized with in-memory data structures
+[main] INFO com.helger.phase4.mgr.MetaAS4Manager - Creating AS4 managers using factory class com.helger.phase4.mgr.AS4ManagerFactoryInMemory
+[main] INFO com.helger.phase4.profile.AS4ProfileManager - 2 AS4 profiles are registered: [cef, cef-two-corner]
+[main] INFO com.helger.phase4.mgr.MetaAS4Manager - MetaAS4Manager was initialized
+[main] INFO com.helger.phase4.sender.AS4BidirectionalClientHelper - Sending AS4 UserMessage to 'https://corner3.ub-main.ubr-domibus.com/domibus/services/msh' with max. 1 retries
+[main] INFO com.helger.phase4.client.AS4ClientUserMessage - phase4 --- usermessage-building:start
+[main] WARN com.helger.phase4.client.AS4ClientUserMessage - Crypt parameters have an algorithm defined but neither an alias nor a certificate was provided. Therefore encryption is not enabled.
+[main] ERROR com.helger.jaxb.JAXBContextCacheKey - Failed to create JAXB context for packages 'com.helger.phase4.ebms3header' using ClassLoader jdk.internal.loader.ClassLoaders$AppClassLoader@42110406: Implementation of Jakarta XML Binding-API has not been found on module path or classpath.
+[main] ERROR com.helger.phase4.sender.AbstractAS4UserMessageBuilder - Exception sending AS4 user message
+com.helger.phase4.util.Phase4Exception: Wrapped Phase4Exception
+	at com.helger.phase4.sender.AbstractAS4UserMessageBuilderMIMEPayload.mainSendMessage(AbstractAS4UserMessageBuilderMIMEPayload.java:243)
+	at com.helger.phase4.sender.AbstractAS4MessageBuilder.sendMessage(AbstractAS4MessageBuilder.java:978)
+	at com.helger.phase4.sender.AbstractAS4UserMessageBuilder.sendMessageAndCheckForReceipt(AbstractAS4UserMessageBuilder.java:961)
+	at com.helger.phase4.sender.AbstractAS4UserMessageBuilder.sendMessageAndCheckForReceipt(AbstractAS4UserMessageBuilder.java:921)
+	at SendToDomibusSimple.main(SendToDomibusSimple.java:107)
+Caused by: java.lang.IllegalArgumentException: Failed to create JAXB context for packages 'com.helger.phase4.ebms3header' using ClassLoader jdk.internal.loader.ClassLoaders$AppClassLoader@42110406
+	at com.helger.jaxb.JAXBContextCacheKey._createFromPackageAndClassLoader(JAXBContextCacheKey.java:189)
+	at com.helger.jaxb.JAXBContextCacheKey.createJAXBContext(JAXBContextCacheKey.java:230)
+	at com.helger.jaxb.JAXBContextCache.lambda$new$0(JAXBContextCache.java:75)
+	at com.helger.cache.impl.MappedCache.getFromCache(MappedCache.java:330)
+	at com.helger.jaxb.GenericJAXBMarshaller.getJAXBContext(GenericJAXBMarshaller.java:500)
+	at com.helger.jaxb.GenericJAXBMarshaller._createMarshaller(GenericJAXBMarshaller.java:569)
+	at com.helger.jaxb.GenericJAXBMarshaller.write(GenericJAXBMarshaller.java:635)
+	at com.helger.jaxb.IJAXBWriter.write(IJAXBWriter.java:317)
+	at com.helger.jaxb.IJAXBWriter.getAsDocument(IJAXBWriter.java:386)
+	at com.helger.jaxb.IJAXBWriter.getAsElement(IJAXBWriter.java:400)
+	at com.helger.phase4.model.message.AbstractAS4Message.getAsSoapDocument(AbstractAS4Message.java:182)
+	at com.helger.phase4.client.AS4ClientUserMessage.buildMessage(AS4ClientUserMessage.java:712)
+	at com.helger.phase4.client.AbstractAS4Client.sendMessageWithRetries(AbstractAS4Client.java:509)
+	at com.helger.phase4.sender.AS4BidirectionalClientHelper.sendAS4UserMessageAndReceiveAS4SignalMessage(AS4BidirectionalClientHelper.java:139)
+	at com.helger.phase4.sender.AbstractAS4UserMessageBuilderMIMEPayload.mainSendMessage(AbstractAS4UserMessageBuilderMIMEPayload.java:215)
+	... 4 more
+Caused by: jakarta.xml.bind.JAXBException: Implementation of Jakarta XML Binding-API has not been found on module path or classpath.
+ - with linked exception:
+[java.lang.ClassNotFoundException: org.glassfish.jaxb.runtime.v2.ContextFactory]
+	at jakarta.xml.bind.ContextFinder.newInstance(ContextFinder.java:142)
+	at jakarta.xml.bind.ContextFinder.find(ContextFinder.java:340)
+	at jakarta.xml.bind.JAXBContext.newInstance(JAXBContext.java:392)
+	at jakarta.xml.bind.JAXBContext.newInstance(JAXBContext.java:349)
+	at com.helger.jaxb.JAXBContextCacheKey._createFromPackageAndClassLoader(JAXBContextCacheKey.java:177)
+	... 18 more
+Caused by: java.lang.ClassNotFoundException: org.glassfish.jaxb.runtime.v2.ContextFactory
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+	at jakarta.xml.bind.ServiceLoaderUtil.nullSafeLoadClass(ServiceLoaderUtil.java:113)
+	at jakarta.xml.bind.ServiceLoaderUtil.safeLoadClass(ServiceLoaderUtil.java:146)
+	at jakarta.xml.bind.ContextFinder.newInstance(ContextFinder.java:139)
+	... 22 more
+
+✓✓✓ SUCCESS ✓✓✓
+Message sent successfully!
+Result: TRANSPORT_ERROR
+

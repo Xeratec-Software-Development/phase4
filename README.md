@@ -5,7 +5,7 @@
 [![Maven Central](https://img.shields.io/maven-central/v/com.helger.phase4/phase4-parent-pom)](https://img.shields.io/maven-central/v/com.helger.phase4/phase4-parent-pom)
 [![javadoc](https://javadoc.io/badge2/com.helger.phase4/phase4-lib/javadoc.svg)](https://javadoc.io/doc/com.helger.phase4/phase4-lib)
 
-phase4 is an embeddable, lightweight Java library to send and receive AS4 messages for different profiles. 
+phase4 is an embeddable, lightweight Java library to send and receive AS4 messages for different profiles.
 
 phase4 is part of my Peppol solution stack. See https://github.com/phax/peppol for other components and libraries in that area.
 
@@ -21,3 +21,13 @@ If you need commercial support, please reach out to me by email (see file `pom.x
 
 My personal [Coding Styleguide](https://github.com/phax/meta/blob/master/CodingStyleguide.md) |
 It is appreciated if you star the GitHub project if you like it.
+
+Here is the command I am using to send a test message to our Corner 3:
+
+```bash
+cd /Users/carlasiala/Documents/GitHub/phase4/phase4-cef-client
+```
+
+```bash
+mvn exec:java -Dexec.mainClass="SendToDomibusWithAES256" -Dexec.classpathScope=test 2>&1 | tail -50
+```
